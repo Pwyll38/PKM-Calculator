@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { SidebarMenu } from 'vue-sidebar-menu';
 import Navbar from './components/reusables/Navbar.vue';
+import localStorageController from './Controller/localStorageController.js';
 
 </script>
 
@@ -7,6 +9,7 @@ import Navbar from './components/reusables/Navbar.vue';
   <nav>
   </nav>
   <main>
+    <SidebarMenu showChild=true :menu="localStorageController.buildSidebarMenu()" />
     <Navbar/>
     <RouterView />
   </main>

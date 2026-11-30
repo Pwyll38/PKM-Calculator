@@ -3,24 +3,16 @@
 import pokesController from '../../Controller/importPoke'
 import dmgCalculator from '../../Controller/dmgCalculator';
 import dataScaper from '../../Controller/dataScraper';
+import localStorageController from '../../Controller/localStorageController.js';
+import pokedexController from '../../Controller/pokedexController.js';
 
-import { SidebarMenu } from 'vue-sidebar-menu'
-import 'vue-sidebar-menu/dist/vue-sidebar-menu.css'
-
-import { ref, toHandlers } from "vue";
+import { ref } from "vue";
 import PokemonDisplay from '../reusables/PokemonDisplay.vue';
+
 
 export default {
 
-    components: {
-        SidebarMenu,
-    },
-
     name: 'HomePage',
-
-    beforeMount() {
-        this.buildSidebarMenu()
-    },
 
     setup() {
         const pokesString = ref('')
@@ -28,16 +20,9 @@ export default {
         const pokes = ref([])
         const enemyPokes = ref([])
         const pokeData = ref()
-        const teamHistory = ref(JSON.parse(localStorage.getItem('friendlyTeamsHistory')))
+        const teamHistory = ref(localStorageController.getTeamHistory())
 
         const conditions = ref({})
-
-        const sidebarMenu = ref([{
-
-            header: 'Teams',
-            hiddenOnCollapse: 'true',
-
-        }])
 
         return {
             pokesString,
@@ -47,68 +32,15 @@ export default {
             conditions,
             pokeData,
             teamHistory,
-            sidebarMenu,
         }
     },
 
 
 
     methods: {
-
-        buildSidebarMenu() {
-
-            this.teamHistory.forEach(team => {
-
-                if (team != null) {
-
-                    var childMenu = []
-
-                    team.forEach(poke => {
-                        childMenu.push(
-                            {
-                                title: poke.name,
-                                href: '/poke?poke='+poke.name,
-                                icon: {
-                                    element: 'img',
-                                    class: 'pokemon-sidebar-icon',
-                                    attributes: {
-                                        src: this.getPkmImage(poke.name),
-                                        alt: poke.name
-                                    }
-                                },
-                            }
-                        )
-                    });
-
-                    this.sidebarMenu.push(
-                        {
-                            title: team[0].name + " Team",
-                            child: childMenu,
-                            href: '/team?team='+team[0].name + "Team",
-                            icon: {
-                                element: 'img',
-                                class: 'pokemon-sidebar-icon',
-                                attributes: {
-                                    src: this.getPkmImage(team[0].name),
-                                    alt: team[0].name
-                                }
-                            },
-                        }
-                    )
-                }
-
-
-            });
-
-            return this.sidebarMenu
-
-
-
-        },
-
         getPkmImage(name) {
 
-            return 'https://play.pokemonshowdown.com/sprites/dex/' + name.toLowerCase() + '.png'
+            return pokedexController.getPkmImage(name)
 
         },
 
@@ -220,10 +152,6 @@ export default {
 <template>
 
 
-
-    <sidebar-menu showChild=true :menu="this.sidebarMenu" />
-
-
     <div>
         <button @click="importAPIData()">Import API</button>
     </div>
@@ -232,7 +160,7 @@ export default {
     <div>Select team</div>
     <li>
         <ul v-for="(team, index) in teamHistory">
-            <button @click="this.pokes = team">
+            <button @click="this.pokes = team"> 
                 <img v-for="(teammember, index) in team" :src="getPkmImage(teammember.name)" alt=""
                     onerror="this.onerror = null;this.src = 'https://play.pokemonshowdown.com/sprites/dex/ababo.png'">
             </button>
