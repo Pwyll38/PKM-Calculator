@@ -8,6 +8,16 @@ function getTeamHistory() {
     return JSON.parse(localStorage.getItem('friendlyTeamsHistory'))
 }
 
+function getTeam(teamName) {
+
+    const teamHistory = getTeamHistory()
+
+    return teamHistory.find(team =>
+        team != null && team[0]?.name === teamName
+    ) || 'no team';
+
+}
+
 
 function buildSidebarMenu() {
 
@@ -47,7 +57,7 @@ function buildSidebarMenu() {
                 {
                     title: team[0].name + " Team",
                     child: childMenu,
-                    href: '/team?team=' + team[0].name + "Team",
+                    href: '/team?teamID=' + team[0].name,
                     icon: {
                         element: 'img',
                         class: 'pokemon-sidebar-icon',
@@ -67,4 +77,4 @@ function buildSidebarMenu() {
     return sidebarMenu;
 }
 
-export default {buildSidebarMenu, getTeamHistory}
+export default { buildSidebarMenu, getTeamHistory, getTeam }

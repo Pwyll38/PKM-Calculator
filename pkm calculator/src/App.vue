@@ -9,7 +9,7 @@ import localStorageController from './Controller/localStorageController.js';
   <nav>
   </nav>
   <main>
-    <SidebarMenu showChild=true :menu="localStorageController.buildSidebarMenu()" />
+    <SidebarMenu showChild=True :menu="localStorageController.buildSidebarMenu()" />
     <Navbar/>
     <RouterView />
   </main>
