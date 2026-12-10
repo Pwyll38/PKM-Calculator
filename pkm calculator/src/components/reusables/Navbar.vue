@@ -1,22 +1,46 @@
 <script>
+
+export default{
+    methods: {
+        goToPage(path){
+            this.$router.push(path)
+        }
+    },
+}
+
 </script>
 
 <template>
 
     <div id="header">
-        <button>Home</button>
-        <button>Op1</button>
-        <button>Op2</button>
+        <div class=navbarButton @click="goToPage('/')">
+            Home
+        </div>
+
         
     </div>
 
 </template>
 
 <style>
+.navbarButton{
+    background-color: gray;
+    border-color: azure;
+
+    border: 4px double #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.navbarButton:hover{
+    cursor: pointer;
+}
+
 #header {
 
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background-color: var(--outline-color-light);
     color: var(--outline-color-dark);
     margin: 1em auto;
     font-size: 1em;

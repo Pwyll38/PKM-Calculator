@@ -1,6 +1,6 @@
 <script>
 
-import pokesController from '../../Controller/importPoke'
+import pokesController from '../../Controller/ShowdownPokesController.js'
 import dmgCalculator from '../../Controller/dmgCalculator';
 import dataScaper from '../../Controller/dataScraper';
 import localStorageController from '../../Controller/localStorageController.js';
@@ -15,7 +15,7 @@ export default {
     name: 'HomePage',
 
     setup() {
-        const pokesString = ref('')
+        const importTeamString = ref('')
         const enemiesString = ref('')
         const pokes = ref([])
         const enemyPokes = ref([])
@@ -25,7 +25,7 @@ export default {
         const conditions = ref({})
 
         return {
-            pokesString,
+            importTeamString,
             pokes,
             enemyPokes,
             enemiesString,
@@ -63,26 +63,12 @@ export default {
 
         },
 
-        async importString() {
+        async importString(importTeamString) {
 
-            var friendlyTeam = pokesController.importPokes(this.pokesString, 'Pwylls')
+            this.pokes = localStorageController.createTeam(importTeamString)
+            this.teamHistory = localStorageController.getTeamHistory()
 
-            if (this.teamHistory === null) {
-                console.log("Team history is null");
-
-                this.teamHistory = []
-
-                this.teamHistory[0] = friendlyTeam
-                localStorage.setItem('friendlyTeamsHistory', JSON.stringify(this.teamHistory))
-            } else {
-                console.log(this.teamHistory);
-
-                this.teamHistory.push(friendlyTeam)
-
-                localStorage.setItem('friendlyTeamsHistory', JSON.stringify(this.teamHistory));
-            }
-
-            this.pokes = friendlyTeam
+            
 
         },
 
@@ -118,14 +104,15 @@ export default {
             items.push({
                 move: 'Speed Tiers'
             })
-
-            poke.moves.forEach(move => {
-                items.push(
-                    {
-                        move: move
-                    }
-                )
-            });
+            if (poke.moves) {
+                poke.moves.forEach(move => {
+                    items.push(
+                        {
+                            move: move
+                        }
+                    )
+                });
+            }
 
             items.forEach(item => {
                 this.enemyPokes.forEach(enemy => {
@@ -158,17 +145,18 @@ export default {
 
     <div>Select team</div>
     <li>
-        <ul v-for="(team, index) in teamHistory">
-            <button @click="this.pokes = team"> 
-                <img v-for="(teammember, index) in team" :src="getPkmImage(teammember.name)" alt=""
+        <ul v-for="(team) in teamHistory">
+            {{ team.ID }}
+            <button @click="this.pokes = team.pokeList">
+                <img v-for="(teammember) in team.pokeList" :src="getPkmImage(teammember.name)" alt=""
                     onerror="this.onerror = null;this.src = 'https://play.pokemonshowdown.com/sprites/dex/ababo.png'">
             </button>
         </ul>
     </li>
 
     <div>
-        <textarea type="textarea" v-model="pokesString"></textarea>
-        <button @click="importString()">Import friendlies</button>
+        <textarea type="textarea" v-model="importTeamString"></textarea>
+        <button @click="importString(importTeamString)">Import friendlies</button>
     </div>
 
     <div v-if="pokes.length > 0">

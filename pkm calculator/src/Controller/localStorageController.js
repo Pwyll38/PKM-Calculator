@@ -1,80 +1,53 @@
-function getPkmImage(name) {
-
-    return 'https://play.pokemonshowdown.com/sprites/dex/' + name.toLowerCase() + '.png'
-
-};
+import ShowdownPokesController from "./ShowdownPokesController";
+import { updateSidebar } from "./sidebarController";
 
 function getTeamHistory() {
-    return JSON.parse(localStorage.getItem('friendlyTeamsHistory'))
+    return JSON.parse(localStorage.getItem('teamHistory'))
 }
 
-function getTeam(teamName) {
+function getTeam(teamID) {
+    const teamHistory = getTeamHistory();
 
-    const teamHistory = getTeamHistory()
+    return teamHistory.find(element => element.id == teamID) || 'no team';
+}
 
-    return teamHistory.find(team =>
-        team != null && team[0]?.name === teamName
-    ) || 'no team';
+function deleteTeam(teamID) {
+    var registeredTeams = getTeamHistory()
+
+    const updatedTeams = registeredTeams.filter(function (item) {
+        return item.id != teamID
+    })
+
+    localStorage.setItem('teamHistory', JSON.stringify(updatedTeams));
+
+    updateSidebar()
 
 }
 
+function createTeam(importString) {
+    var team = ShowdownPokesController.importPokes(importString, 'Pwylls')
 
-function buildSidebarMenu() {
+    var teamStructured = {
+        'id': Date.now(),
+        'pokeList': team
+    }
 
-    const teamHistory = getTeamHistory()
+    var teamHistory = getTeamHistory()
 
-    const sidebarMenu = [{
+    if (teamHistory === null) {
+        teamHistory = []
 
-        header: 'Teams',
-        hiddenOnCollapse: 'true',
+        teamHistory[0] = teamStructured
+        localStorage.setItem('teamHistory', JSON.stringify(teamHistory))
+    } else {
+        teamHistory.push(teamStructured)
 
-    }];
+        localStorage.setItem('teamHistory', JSON.stringify(teamHistory));
+    }
 
-    teamHistory.forEach(team => {
+    updateSidebar()
 
-        if (team != null) {
-
-            var childMenu = []
-
-            team.forEach(poke => {
-                childMenu.push(
-                    {
-                        title: poke.name,
-                        href: '/poke?poke=' + poke.name,
-                        icon: {
-                            element: 'img',
-                            class: 'pokemon-sidebar-icon',
-                            attributes: {
-                                src: getPkmImage(poke.name),
-                                alt: poke.name
-                            }
-                        },
-                    }
-                )
-            });
-
-            sidebarMenu.push(
-                {
-                    title: team[0].name + " Team",
-                    child: childMenu,
-                    href: '/team?teamID=' + team[0].name,
-                    icon: {
-                        element: 'img',
-                        class: 'pokemon-sidebar-icon',
-                        attributes: {
-                            src: getPkmImage(team[0].name),
-                            alt: team[0].name
-                        }
-                    },
-                }
-            )
-        }
-
-    });
-
-
-
-    return sidebarMenu;
+    return teamStructured
 }
 
-export default { buildSidebarMenu, getTeamHistory, getTeam }
+export default { getTeamHistory, getTeam, deleteTeam, createTeam }
