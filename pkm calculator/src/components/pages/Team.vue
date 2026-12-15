@@ -37,11 +37,10 @@ export default {
 
 <template>
     Team ID: {{ teamID }}
-    TEAM: {{ team }}
 
     <button @click="deleteTeam()">DELETE TEAM</button>
 
-    <li > 
+    <li> 
         <ul v-for="(poke, index) in team.pokeList" :key="index">
             <PokemonDisplay :pokemon="poke" />
         </ul>

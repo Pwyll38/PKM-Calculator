@@ -299,5 +299,5 @@ function checkExeptions(poke) {
 }
 
 export default{
-    importPokes
+    importPokes,
 }

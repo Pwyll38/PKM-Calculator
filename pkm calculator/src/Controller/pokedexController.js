@@ -14,10 +14,29 @@ async function nameToNumber(name) {
 }
 
 function getPkmImage(name) {
-
     return 'https://play.pokemonshowdown.com/sprites/dex/' + name.toLowerCase() + '.png'
-
 
 }
 
-export default { nameToNumber, getPkmImage }
+
+function getItemImage(itemName) {
+
+    const getChars = (s, n) => s.substring(s.length - n);
+
+
+    if (getChars(itemName, 3) === 'ite') {
+        return 'https://serebii.net/itemdex/sprites/za/' + itemName.toLowerCase().split(" ").join("") + '.png'
+    }
+
+    return 'https://serebii.net/itemdex/sprites/sv/' + itemName.toLowerCase().split(" ").join("") + '.png'
+
+}
+
+function getTypeImage(type) {
+    return 'https://play.pokemonshowdown.com/sprites/types/' + type + '.png'
+}
+
+
+
+
+export default { nameToNumber, getPkmImage, getItemImage, getTypeImage }

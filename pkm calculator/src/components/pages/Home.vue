@@ -1,13 +1,12 @@
 <script>
 
-import pokesController from '../../Controller/ShowdownPokesController.js'
+import showDownController from '../../Controller/showdownPokesController.js'
 import dmgCalculator from '../../Controller/dmgCalculator';
 import dataScaper from '../../Controller/dataScraper';
 import localStorageController from '../../Controller/localStorageController.js';
 import pokedexController from '../../Controller/pokedexController.js';
 
 import { ref } from "vue";
-import PokemonDisplay from '../reusables/PokemonDisplay.vue';
 
 
 export default {
@@ -68,13 +67,13 @@ export default {
             this.pokes = localStorageController.createTeam(importTeamString)
             this.teamHistory = localStorageController.getTeamHistory()
 
-            
+
 
         },
 
         async importEnemies() {
 
-            this.enemyPokes = this.enemyPokes.concat(pokesController.importPokes(this.enemiesString, 'Pwylls'))
+            this.enemyPokes = this.enemyPokes.concat(showDownController.importPokes(this.enemiesString, 'Pwylls'))
 
         },
 

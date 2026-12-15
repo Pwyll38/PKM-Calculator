@@ -1,4 +1,4 @@
-import ShowdownPokesController from "./ShowdownPokesController";
+import showdownPokesController from "./showdownPokesController";
 import { updateSidebar } from "./sidebarController";
 
 function getTeamHistory() {
@@ -25,7 +25,7 @@ function deleteTeam(teamID) {
 }
 
 function createTeam(importString) {
-    var team = ShowdownPokesController.importPokes(importString, 'Pwylls')
+    var team = showdownPokesController.importPokes(importString, 'Pwylls')
 
     var teamStructured = {
         'id': Date.now(),

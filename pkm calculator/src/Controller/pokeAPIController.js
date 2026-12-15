@@ -1,0 +1,65 @@
+async function getPokemon(name) {
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Pokemon "${name}" not found`);
+        }
+
+        const data = await response.json();
+
+        return formatPokemonAPIOutput(data);
+
+    } catch (error) {
+        console.error("Error fetching Pokemon:", error);
+        return null;
+    }
+}
+
+function formatPokemonAPIOutput(rawOutput) { //UPDATE THIS TO DEAL WITH THE RAW OUTPUT ITS NOT DOING IT
+
+    console.log(rawOutput);
+
+    var typeList = []
+    var abilityList = []
+
+    rawOutput.types.forEach(type => {
+        typeList.push(type.type.name)
+    });
+
+    rawOutput.abilities.forEach(ability => {
+        abilityList.push(ability.ability.name)
+    });
+
+    return {
+        types: typeList || [],
+        bs: {
+            hp: rawOutput.stats[0].base_stat ?? 0,
+            at: rawOutput.stats[1].base_stat ?? 0,
+            df: rawOutput.stats[2].base_stat ?? 0,
+            sa: rawOutput.stats[3].base_stat ?? 0,
+            sd: rawOutput.stats[4].base_stat ?? 0,
+            sp: rawOutput.stats[5].base_stat ?? 0
+        },
+        weightkg: rawOutput.weight ?? 0,
+        abilities: abilityList || {},
+        otherFormes: rawOutput.forms || [],
+        name: rawOutput.name || "",
+        nature: "Hardy",
+        level: 50,
+        evs: {
+            hp: 0,
+            at: 0,
+            df: 0,
+            sa: 0,
+            sd: 0,
+            sp: 0
+        }
+    }
+
+
+}
+
+export default { getPokemon }

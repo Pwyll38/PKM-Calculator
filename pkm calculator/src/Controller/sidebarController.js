@@ -28,7 +28,7 @@ function buildSidebarMenu() {
                     childMenu.push(
                         {
                             title: poke.name,
-                            href: '/poke?poke=' + poke.name,
+                            href: '/pokemon?pokeName=' + poke.name,
                             icon: {
                                 element: 'img',
                                 class: 'pokemon-sidebar-icon',

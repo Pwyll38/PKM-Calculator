@@ -11,7 +11,7 @@ updateSidebar()
   <nav>
   </nav>
   <main>
-    <SidebarMenu showChild=True :menu="sidebarMenu" />
+    <SidebarMenu :menu="sidebarMenu" />
     <Navbar/>
     <RouterView />
   </main>

@@ -1,4 +1,7 @@
 <script>
+import pokedexController from '../../Controller/pokedexController.js';
+import router from '../../router/index.js';
+
 export default {
     name: "PokemonDisplay",
 
@@ -8,6 +11,7 @@ export default {
                 name: 'ditto',
                 types: [],
                 abilities: [],
+                item: 'oran berry',
                 bs: {
                     hp: 48,
                     atk: 48,
@@ -21,25 +25,46 @@ export default {
     },
 
     methods: {
+        getStatPercentage(value) {
+            return (value / 255) * 100
+        },
+
+        getStatColor(value) {
+            const percentage = this.getStatPercentage(value)
+
+            const hue = (percentage / 100) * 190
+
+            return `hsl(${hue}, 100%, 50%)`
+        },
+
         getPkmImage(name) {
-            return 'https://play.pokemonshowdown.com/sprites/dex/' + name.toLowerCase() + '.png'
+            return pokedexController.getPkmImage(name)
+        },
+
+        getItemImage(item) {
+            return pokedexController.getItemImage(item)
         },
 
         getTypeImage(type) {
-            return 'https://play.pokemonshowdown.com/sprites/types/' + type + '.png'
+            return pokedexController.getTypeImage(type)
         },
 
-        getStatPercentage(value) {
-            return (value / 255) * 100
+        goToPage(path) {
+            this.$router.push(path)
         }
     }
+
 }
 </script>
 
 <template>
-    <div id="container">
+
+
+    <div id="container" @click="goToPage('/pokemon?pokeName=' + pokemon.name)">
 
         <img :src="getPkmImage(pokemon.name)" alt="">
+
+        <img v-if="pokemon.item" :src="getItemImage(pokemon.item)" alt="">
 
         <h2>{{ pokemon.name }}</h2>
 
@@ -48,28 +73,32 @@ export default {
         </div>
 
         <p>
-            Ability: {{ pokemon.abilities[0] }}
+            Ability:
+        <div v-for="(ability, index) in pokemon.abilities" :key="index"> {{ ability }}</div>
         </p>
 
         <h3>Base Stats</h3>
 
         <div class="stats">
-            <div
-                v-for="(value, stat) in pokemon.bs"
-                :key="stat"
-                class="stat-row"
-            >
+            <div v-for="(value, stat) in pokemon.bs" :key="stat" class="stat-row">
                 <span class="stat-name">{{ stat.toUpperCase() }}</span>
 
                 <div class="stat-bar">
-                    <div
-                        class="stat-fill"
-                        :style="{ width: getStatPercentage(value) + '%' }"
-                    ></div>
+                    <div class="stat-fill" :style="{
+                        width: getStatPercentage(value) + '%',
+                        backgroundColor: getStatColor(value)
+                    }"></div>
                 </div>
+
 
                 <span class="stat-value">{{ value }}</span>
             </div>
+        </div>
+
+
+
+        <div v-for="(move, index) in pokemon.moves">
+            {{ move }}
         </div>
 
     </div>
@@ -111,10 +140,14 @@ export default {
 
 .stat-fill {
     height: 100%;
-    background-color: #4caf50;
     border-radius: 10px;
-    transition: width 0.5s ease;
+    transition:
+        width 0.8s ease,
+        background-color 0.8s ease;
 }
+
+
+
 
 .stat-value {
     width: 30px;
