@@ -1,4 +1,4 @@
-import { calculate, Generations, Pokemon, Move, Field } from '@smogon/calc';
+import { calculate, Generations, Pokemon, Move, Field, toID } from '@smogon/calc';
 
 function calc(poke, enemy, move, conditions) {
 
@@ -8,8 +8,8 @@ function calc(poke, enemy, move, conditions) {
 
         //console.log(poke.evs);
         //console.log(conditions);
-        
-        
+
+
 
         var pokeEvs = {
             hp: poke.evs.hp ? poke.evs.hp : 0,
@@ -26,7 +26,7 @@ function calc(poke, enemy, move, conditions) {
             def: enemy.evs.df ? enemy.evs.df : 0,
             spa: enemy.evs.sa ? enemy.evs.sa : 0,
             spd: enemy.evs.sd ? enemy.evs.spd : 0,
-            spe: enemy.evs.sp ? enemy.evs.sp: 0,
+            spe: enemy.evs.sp ? enemy.evs.sp : 0,
         }
 
 
@@ -38,7 +38,7 @@ function calc(poke, enemy, move, conditions) {
                 item: poke.item,
                 nature: poke.nature,
                 evs: pokeEvs,
-                teraType: conditions.offensiveTera?poke.teraType:''
+                teraType: conditions.offensiveTera ? poke.teraType : ''
             }),
             new Pokemon(gen, enemy.name, {
                 level: 50,
@@ -60,7 +60,7 @@ function calc(poke, enemy, move, conditions) {
         return resultString
 
     } catch (error) {
-        console.log('Error calculating speed: ' +error);
+        console.log('Error calculating speed: ' + error);
 
         return 'No damage'
     }
@@ -70,13 +70,13 @@ function calc(poke, enemy, move, conditions) {
 function calcSpeed(poke, enemy, move, conditions) {
 
     try {
-        
+
         var pokeEvs = {
             spe: poke.evs.sp ? poke.evs.sp : 0,
         }
 
         var enemyEvs = {
-            spe: enemy.evs.sp ? enemy.evs.sp: 0,
+            spe: enemy.evs.sp ? enemy.evs.sp : 0,
         }
 
 
@@ -102,25 +102,54 @@ function calcSpeed(poke, enemy, move, conditions) {
             })
         );
 
-        
-        if (enemy.item=='Choice Scarf') {
+
+        if (enemy.item == 'Choice Scarf') {
             result.defender.rawStats.spe = result.defender.rawStats.spe * 1.5
         }
-        if (poke.item=='Choice Scarf') {
+        if (poke.item == 'Choice Scarf') {
             result.attacker.rawStats.spe = result.attacker.rawStats.spe * 1.5
         }
-        
+
         var resultString = result.defender.rawStats.spe
 
-        return result.defender.rawStats.spe > result.attacker.rawStats.spe ? resultString + ' Defender Outspeeds':resultString + ' Attacker Outspeeds' 
+        return result.defender.rawStats.spe > result.attacker.rawStats.spe ? resultString + ' Defender Outspeeds' : resultString + ' Attacker Outspeeds'
 
     } catch (error) {
         return 'Speed unknown'
     }
 }
 
+function calcBaseSpeed(poke, enemy) {
+    try {
+        const gen = Generations.get(9);
+
+        const attackerSpeed = gen.species.get(toID(poke.name)).baseStats.spe;
+        const defenderSpeed = gen.species.get(toID(enemy.name)).baseStats.spe;
+
+        var result;
+
+        if (defenderSpeed > attackerSpeed) {
+            result = 'Defender has higher base speed'
+        }
+        else if (defenderSpeed < attackerSpeed) {
+            result ='Attacker has higher base speed';
+        } else if (defenderSpeed == attackerSpeed) {
+            result ='Speed tie'
+        }
+
+        return result
+
+    } catch (error) {
+        console.log(error);
+        return 'Speed unknown';
+    }
+}
+
+
+
 
 export default {
     calc,
-    calcSpeed
+    calcSpeed,
+    calcBaseSpeed
 }

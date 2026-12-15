@@ -18,8 +18,32 @@ export default {
             return pokedexController.getPkmImage(name)
         },
 
-        buildTableHeaders() { const headers = [{ text: "MOVE", value: "move" }]; this.enemies.forEach(enemy => { headers.push({ text: enemy.name, value: enemy.name }); }); return headers; },
-        buildTableItems(poke) { const items = []; items.push({ move: 'Speed Tiers' }); if (poke.moves) { poke.moves.forEach(move => { items.push({ move: move }); }); } items.forEach(item => { this.enemies.forEach(enemy => { if (item.move === 'Speed Tiers') { item[enemy.name] = dmgCalculator.calcSpeed(poke, enemy, item.move, this.conditions); } else { item[enemy.name] = dmgCalculator.calc(poke, enemy, item.move, this.conditions); } }); }); return items; }
+        buildTableHeaders() {
+
+            const headers = [{ text: "MOVE", value: "move" }];
+            this.enemies.forEach(enemy => {
+                headers.push({ text: enemy.name, value: enemy.name });
+            });
+            return headers;
+        },
+        buildTableItems(poke) {
+
+            const items = [];
+            items.push({ move: 'Speed Tiers' });
+            if (poke.moves) {
+                poke.moves.forEach(move => {
+                    items.push({ move: move });
+                });
+            } items.forEach(item => {
+                this.enemies.forEach(enemy => {
+                    if (item.move === 'Speed Tiers') {
+                        item[enemy.name] = dmgCalculator.calcBaseSpeed(poke, enemy, item.move, this.conditions);
+                    } else {
+                        item[enemy.name] = dmgCalculator.calc(poke, enemy, item.move, this.conditions);
+                    }
+                });
+            }); return items;
+        }
     }
 }; </script>
 
