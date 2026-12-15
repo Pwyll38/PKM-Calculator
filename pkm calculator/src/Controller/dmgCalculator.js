@@ -60,7 +60,7 @@ function calc(poke, enemy, move, conditions) {
         return resultString
 
     } catch (error) {
-        //console.log(error);
+        console.log('Error calculating speed: ' +error);
 
         return 'No damage'
     }

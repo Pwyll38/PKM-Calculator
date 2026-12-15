@@ -6,17 +6,16 @@ import router from './router/index.js';
 
 import PokemonDisplay from './components/reusables/PokemonDisplay.vue';
 
-import Vue3EasyDataTable from 'vue3-easy-data-table';
-
 import SidebarMenu from 'vue-sidebar-menu'
 import 'vue-sidebar-menu/dist/vue-sidebar-menu.css'
+import MovesTable from './components/reusables/MovesTable.vue';
 
 
 const app = createApp(App)
 
 app.component('PokemonDisplay', PokemonDisplay)
+app.component('MovesTable', MovesTable)
 
-app.component('EasyDataTable', Vue3EasyDataTable)
 app.component('SidebarMenu', SidebarMenu)
 
 

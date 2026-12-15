@@ -14,7 +14,7 @@ export default {
     },
 
     setup(props) {
-        const pokemonData = ref(null)
+        const pokemonData = ref({name : 'Placeholder'})
 
         const getPokemon = async () => {
             pokemonData.value = await pokeAPIController.getPokemon(props.pokeName)
@@ -40,12 +40,15 @@ export default {
 </script>
 
 <template>
-    {{ pokemonData }}
 
-    Pokemon: {{ this.pokeName }}
+    <PokemonDisplay :pokemon="this.pokemonData" />
 
-    <button @click="getPokemon(this.pokeName)"> Test the API thingamajig</button>
+    <div>
+        Extra info div
 
-    <PokemonDisplay :pokemon="this.pokemonData" /> //Change to POKEMON IN THE FORMAT OF SHOWDOWN
+        Weight: {{ pokemonData.weightkg }} kg
+
+    </div>
+
 
 </template>

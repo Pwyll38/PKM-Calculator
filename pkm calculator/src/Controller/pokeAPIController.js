@@ -1,3 +1,7 @@
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
 async function getPokemon(name) {
     try {
         const response = await fetch(
@@ -20,17 +24,15 @@ async function getPokemon(name) {
 
 function formatPokemonAPIOutput(rawOutput) { //UPDATE THIS TO DEAL WITH THE RAW OUTPUT ITS NOT DOING IT
 
-    console.log(rawOutput);
-
     var typeList = []
     var abilityList = []
 
     rawOutput.types.forEach(type => {
-        typeList.push(type.type.name)
+        typeList.push(capitalizeFirstLetter(type.type.name))
     });
 
     rawOutput.abilities.forEach(ability => {
-        abilityList.push(ability.ability.name)
+        abilityList.push(capitalizeFirstLetter(ability.ability.name))
     });
 
     return {
@@ -46,7 +48,7 @@ function formatPokemonAPIOutput(rawOutput) { //UPDATE THIS TO DEAL WITH THE RAW 
         weightkg: rawOutput.weight ?? 0,
         abilities: abilityList || {},
         otherFormes: rawOutput.forms || [],
-        name: rawOutput.name || "",
+        name: capitalizeFirstLetter(rawOutput.name) || "",
         nature: "Hardy",
         level: 50,
         evs: {

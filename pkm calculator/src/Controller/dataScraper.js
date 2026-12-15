@@ -13,11 +13,9 @@ async function getCompData() {
 async function getUsageData() {
 
     //Padrao: {Regulation: XXX, Pokemon: [dex_id,form,name,rank,top_abilites,top_items,top_moves,top_teammates,top_tera_types,usage_rate,win_rate]}
-    
+
 
     const rawData = await getCompData()
-
-    console.log(rawData);
 
     const usageData = {
         'Regulation': rawData.season.name,
@@ -28,4 +26,27 @@ async function getUsageData() {
 
 }
 
-export default { getUsageData }
+async function getTopPokemon() {
+    var usage = await getUsageData()
+
+    var topPokemon = []
+
+    usage.Pokemon.forEach(element => {
+        topPokemon.push({
+            name: element.name,
+            evs: {
+                hp: 0,
+                atk: 0,
+                def: 0,
+                spa: 0,
+                spd: 0,
+                spe: 0
+            }
+        }
+        )
+    });
+
+    return topPokemon
+}
+
+export default { getUsageData, getTopPokemon }

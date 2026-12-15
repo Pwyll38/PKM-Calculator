@@ -1,6 +1,5 @@
 <script>
 import pokedexController from '../../Controller/pokedexController.js';
-import router from '../../router/index.js';
 
 export default {
     name: "PokemonDisplay",
@@ -23,6 +22,9 @@ export default {
             })
         }
     },
+
+  
+
 
     methods: {
         getStatPercentage(value) {
@@ -95,11 +97,10 @@ export default {
             </div>
         </div>
 
-
-
         <div v-for="(move, index) in pokemon.moves">
             {{ move }}
         </div>
+
 
     </div>
 </template>

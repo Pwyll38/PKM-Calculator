@@ -1,7 +1,6 @@
 <script>
 
 import showDownController from '../../Controller/showdownPokesController.js'
-import dmgCalculator from '../../Controller/dmgCalculator';
 import dataScaper from '../../Controller/dataScraper';
 import localStorageController from '../../Controller/localStorageController.js';
 import pokedexController from '../../Controller/pokedexController.js';
@@ -15,20 +14,14 @@ export default {
 
     setup() {
         const importTeamString = ref('')
-        const enemiesString = ref('')
         const pokes = ref([])
-        const enemyPokes = ref([])
         const pokeData = ref()
         const teamHistory = ref(localStorageController.getTeamHistory())
 
-        const conditions = ref({})
 
         return {
             importTeamString,
             pokes,
-            enemyPokes,
-            enemiesString,
-            conditions,
             pokeData,
             teamHistory,
         }
@@ -67,66 +60,7 @@ export default {
             this.pokes = localStorageController.createTeam(importTeamString)
             this.teamHistory = localStorageController.getTeamHistory()
 
-
-
         },
-
-        async importEnemies() {
-
-            this.enemyPokes = this.enemyPokes.concat(showDownController.importPokes(this.enemiesString, 'Pwylls'))
-
-        },
-
-        buildTableHeaders() {
-
-            var headers =
-                [
-                    {
-                        text: "MOVE", value: "move"
-                    }
-                ]
-
-            this.enemyPokes.forEach(enemy => {
-
-                headers.push({
-                    text: enemy.name, value: enemy.name
-                })
-
-            });
-
-            return headers
-        },
-
-        buildTableItems(poke) {
-            var items = []
-
-            items.push({
-                move: 'Speed Tiers'
-            })
-            if (poke.moves) {
-                poke.moves.forEach(move => {
-                    items.push(
-                        {
-                            move: move
-                        }
-                    )
-                });
-            }
-
-            items.forEach(item => {
-                this.enemyPokes.forEach(enemy => {
-
-                    if (item.move == 'Speed Tiers') {
-                        item[enemy.name] = dmgCalculator.calcSpeed(poke, enemy, item.move, this.conditions)
-                    } else {
-                        item[enemy.name] = dmgCalculator.calc(poke, enemy, item.move, this.conditions)
-                    }
-                });
-            });
-
-            return items
-
-        }
     }
 
 
@@ -158,29 +92,11 @@ export default {
         <button @click="importString(importTeamString)">Import friendlies</button>
     </div>
 
-    <div v-if="pokes.length > 0">
-        <textarea type="textarea" v-model="enemiesString"></textarea>
-        <button @click="importEnemies()">Import enemies</button>
-    </div>
-
-    <div v-if="enemyPokes.length > 0">
-        <input type="checkbox"
-            @click="this.conditions['weather'] ? this.conditions['weather'] = '' : this.conditions['weather'] = 'Sun'">Sun</input>
-        <input type="checkbox"
-            @click="this.conditions['weather'] ? this.conditions['weather'] = '' : this.conditions['weather'] = 'Rain'">Rain</input>
-        <input type="checkbox"
-            @click="this.conditions['terrain'] ? this.conditions['terrain'] = '' : this.conditions['terrain'] = 'Electric'">Electric
-        terrain</input>
-        <input type="checkbox"
-            @click="this.conditions['offensiveTera'] ? this.conditions['offensiveTera'] = '' : this.conditions['offensiveTera'] = 'Y'">Tera</input>
-    </div>
-
     <li v-for="poke in pokes">
         <h2>{{ poke.name }}</h2>
 
         <PokemonDisplay :pokemon=poke></PokemonDisplay>
 
-        <EasyDataTable :headers="buildTableHeaders()" :items="buildTableItems(poke)" alternating border-cell />
 
     </li>
 
