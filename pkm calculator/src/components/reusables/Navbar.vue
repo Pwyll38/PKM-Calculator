@@ -1,8 +1,8 @@
 <script>
 
-export default{
+export default {
     methods: {
-        goToPage(path){
+        goToPage(path) {
             this.$router.push(path)
         }
     },
@@ -16,14 +16,17 @@ export default{
         <div class=navbarButton @click="goToPage('/')">
             Home
         </div>
+        <div class=navbarButton @click="goToPage('/speedtiers')">
+            Speedtiers
+        </div>
 
-        
+
     </div>
 
 </template>
 
 <style>
-.navbarButton{
+.navbarButton {
     background-color: gray;
     border-color: azure;
 
@@ -34,7 +37,7 @@ export default{
 
 }
 
-.navbarButton:hover{
+.navbarButton:hover {
     cursor: pointer;
 }
 

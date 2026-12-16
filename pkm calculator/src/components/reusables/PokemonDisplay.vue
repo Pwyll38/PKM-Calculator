@@ -79,6 +79,8 @@ export default {
         <div v-for="(ability, index) in pokemon.abilities" :key="index"> {{ ability }}</div>
         </p>
 
+        <p v-if="pokemon.nature"> {{ pokemon.nature }}</p>
+
         <h3>Base Stats</h3>
 
         <div class="stats">
@@ -100,6 +102,7 @@ export default {
         <div v-for="(move, index) in pokemon.moves">
             {{ move }}
         </div>
+
 
 
     </div>

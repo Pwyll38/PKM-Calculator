@@ -26,27 +26,44 @@ async function getUsageData() {
 
 }
 
-async function getTopPokemon() {
+async function getTopPokemon(ammount) {
     var usage = await getUsageData()
 
     var topPokemon = []
 
+    var i = 0
+
     usage.Pokemon.forEach(element => {
-        topPokemon.push({
-            name: element.name,
-            evs: {
-                hp: 0,
-                atk: 0,
-                def: 0,
-                spa: 0,
-                spd: 0,
-                spe: 0
+        
+        if (element.usage_rate>0.0001) {
+            console.log(element);
+            
+
+            i++;
+            if (i > ammount) {
+                return
             }
+
+            topPokemon.push({
+                name: element.name,
+                evs: {
+
+                    hp: 0,
+                    atk: 0,
+                    def: 0,
+                    spa: 0,
+                    spd: 0,
+                    spe: 0
+
+                }
+            }
+            )
         }
-        )
     });
 
     return topPokemon
 }
+
+
 
 export default { getUsageData, getTopPokemon }

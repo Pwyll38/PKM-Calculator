@@ -10,7 +10,8 @@ export default {
     props: { pokemon: { default: () => ({ name: 'ditto', types: [], abilities: [], item: 'oran berry', bs: { hp: 48, atk: 48, def: 48, spa: 48, spd: 48, spe: 48 } }) }, enemies: { type: Array, default: () => [{ name: 'Ditto', types: [], abilities: [], item: 'oran berry', bs: { hp: 48, atk: 48, def: 48, spa: 48, spd: 48, spe: 48 }, evs: { hp: 48, atk: 48, def: 48, spa: 48, spd: 48, spe: 48 } }] } },
 
     setup() {
-        const conditions = ref({}); return { conditions };
+        const conditions = ref({});
+        return { conditions };
     },
 
     methods: {
@@ -32,10 +33,11 @@ export default {
             items.push({ move: 'Speed Tiers' });
             if (poke.moves) {
                 poke.moves.forEach(move => {
-                    items.push({ move: move });
+                    items.push({ move: move })
                 });
             } items.forEach(item => {
                 this.enemies.forEach(enemy => {
+
                     if (item.move === 'Speed Tiers') {
                         item[enemy.name] = dmgCalculator.calcBaseSpeed(poke, enemy, item.move, this.conditions);
                     } else {
@@ -150,5 +152,29 @@ export default {
 .moves-table td:first-child {
     font-weight: bold;
     text-align: left;
+}
+
+.moves-table th:first-child,
+.moves-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: gray;
+}
+
+.moves-table th:first-child {
+    z-index: 3;
+    background-color: #333;
+    color: white;
+}
+
+.moves-table th:first-child,
+.moves-table td:first-child {
+    min-width: 150px;
+}
+
+.moves-table th:first-child,
+.moves-table td:first-child {
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.15);
 }
 </style>

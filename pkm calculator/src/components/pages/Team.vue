@@ -26,7 +26,7 @@ setup(props) {
     const enemies = ref([]);
 
     const getEnemies = async () => {
-        enemies.value = await dataScraper.getTopPokemon();
+        enemies.value = await dataScraper.getTopPokemon(100);
     };
 
     getEnemies();

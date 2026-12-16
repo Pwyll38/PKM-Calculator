@@ -129,10 +129,10 @@ function calcBaseSpeed(poke, enemy) {
         var result;
 
         if (defenderSpeed > attackerSpeed) {
-            result = 'Defender has higher base speed'
+            result = defenderSpeed + ' - '+ enemy.name +' has higher base speed'
         }
         else if (defenderSpeed < attackerSpeed) {
-            result ='Attacker has higher base speed';
+            result = defenderSpeed + ' - '+ poke.name +' has higher base speed';
         } else if (defenderSpeed == attackerSpeed) {
             result ='Speed tie'
         }

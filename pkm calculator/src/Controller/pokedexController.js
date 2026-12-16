@@ -1,3 +1,5 @@
+import { calculate, Generations, Pokemon, Move, Field, toID } from '@smogon/calc';
+
 async function nameToNumber(name) {
 
     var raw;

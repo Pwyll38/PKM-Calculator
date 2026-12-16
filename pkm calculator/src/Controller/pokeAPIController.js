@@ -1,3 +1,6 @@
+//WRITE INTO FILE TO STOP CONSUMING API?
+
+
 function capitalizeFirstLetter(val) {
     return String(val).charAt(0).toUpperCase() + String(val).slice(1);
 }
@@ -63,5 +66,27 @@ function formatPokemonAPIOutput(rawOutput) { //UPDATE THIS TO DEAL WITH THE RAW 
 
 
 }
+async function getBaseSpeed(name) {
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
+        );
 
-export default { getPokemon }
+        if (!response.ok) {
+            throw new Error(`Pokémon "${name}" not found`);
+        }
+
+        const pokemon = await response.json();
+
+        const speed = pokemon.stats.find(
+            stat => stat.stat.name === "speed"
+        );
+
+        return speed.base_stat;
+    } catch (error) {
+        console.error(error.message);
+        return null;
+    }
+}
+
+export default { getPokemon, getBaseSpeed }
