@@ -13,6 +13,6 @@ updateSidebar()
   <main>
     <SidebarMenu :menu="sidebarMenu" />
     <Navbar/>
-    <RouterView />
+    <RouterView :key="$route.fullPath" />
   </main>
 </template>

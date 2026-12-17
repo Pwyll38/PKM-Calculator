@@ -25,7 +25,7 @@ async function getPokemon(name) {
     }
 }
 
-function formatPokemonAPIOutput(rawOutput) { //UPDATE THIS TO DEAL WITH THE RAW OUTPUT ITS NOT DOING IT
+function formatPokemonAPIOutput(rawOutput) {
 
     var typeList = []
     var abilityList = []

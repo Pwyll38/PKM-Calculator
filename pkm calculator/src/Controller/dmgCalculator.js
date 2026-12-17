@@ -3,14 +3,6 @@ import { calculate, Generations, Pokemon, Move, Field, toID } from '@smogon/calc
 function calc(poke, enemy, move, conditions) {
 
     try {
-        //console.log(poke)
-        //console.log(enemy)
-
-        //console.log(poke.evs);
-        //console.log(conditions);
-
-
-
         var pokeEvs = {
             hp: poke.evs.hp ? poke.evs.hp : 0,
             atk: poke.evs.at ? poke.evs.at : 0,
@@ -55,12 +47,10 @@ function calc(poke, enemy, move, conditions) {
 
         var resultString = result.desc().split('(')[1].split(')')[0] + ' ' + result.kochance().text
 
-        //var resultString = result.attacker.rawStats
-
         return resultString
 
     } catch (error) {
-        console.log('Error calculating speed: ' + error);
+        //console.log('Error calculating speed: ' + error);
 
         return 'No damage'
     }
@@ -140,7 +130,7 @@ function calcBaseSpeed(poke, enemy) {
         return result
 
     } catch (error) {
-        console.log(error);
+        //console.log('Error calculating speed for ' + poke.name + ' and '+ enemy.name +': '+ error );
         return 'Speed unknown';
     }
 }

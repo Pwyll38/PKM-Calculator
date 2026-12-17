@@ -1,6 +1,7 @@
 <script>
 
 import dataScraper from '../../Controller/dataScraper.js';
+import localStorageController from '../../Controller/localStorageController.js';
 import pokeAPIController from '../../Controller/pokeAPIController.js';
 import pokedexController from '../../Controller/pokedexController.js';
 
@@ -19,7 +20,7 @@ setup() {
         };
 
         const getPokes = async () => {
-            pokes.value = await dataScraper.getTopPokemon();
+            pokes.value = await localStorageController.getTopPokemon();
 
             for (const poke of pokes.value) {
                 poke.speed = await pokeAPIController.getBaseSpeed(poke.name);

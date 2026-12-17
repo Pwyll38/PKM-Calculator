@@ -1,6 +1,18 @@
 <script>
+import { ref } from 'vue';
+
 
 export default {
+
+    setup() {
+        
+        const searchText = ref('')
+
+        return {
+            searchText
+        }
+    },
+
     methods: {
         goToPage(path) {
             this.$router.push(path)
@@ -18,6 +30,10 @@ export default {
         </div>
         <div class=navbarButton @click="goToPage('/speedtiers')">
             Speedtiers
+        </div>
+        <div>
+            <textarea name="Pokemon Search" v-model="searchText"></textarea>
+            <div class=navbarButton @click="goToPage('/pokemon?pokeName='+searchText)">Search</div>
         </div>
 
 

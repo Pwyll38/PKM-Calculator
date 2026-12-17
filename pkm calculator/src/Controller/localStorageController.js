@@ -1,4 +1,5 @@
 import showdownPokesController from "./showdownPokesController";
+import dataScraper from "./dataScraper";
 import { updateSidebar } from "./sidebarController";
 
 function getTeamHistory() {
@@ -50,4 +51,32 @@ function createTeam(importString) {
     return teamStructured
 }
 
-export default { getTeamHistory, getTeam, deleteTeam, createTeam }
+function getUsageData() {
+    return JSON.parse(localStorage.getItem('usageData'))
+}
+
+function getTopPokemon() {
+    return JSON.parse(localStorage.getItem('topPokemon'))
+}
+
+async function buildLocalStorage() {
+
+    if (localStorage.getItem('usageData') === null) {
+        console.log('Saving usageData to local storage...');
+
+        const usageData = await dataScraper.getUsageData();
+        localStorage.setItem('usageData', JSON.stringify(usageData));
+    }
+
+    if (localStorage.getItem('topPokemon') === null) {
+        console.log('Saving topPokemon usageData to local storage...');
+
+        const topPokemon = await dataScraper.getTopPokemon();
+        localStorage.setItem('topPokemon', JSON.stringify(topPokemon));
+    }
+
+
+
+}
+
+export default { getTeamHistory, getTeam, deleteTeam, createTeam, buildLocalStorage, getUsageData, getTopPokemon }

@@ -36,8 +36,6 @@ async function getTopPokemon(ammount) {
     usage.Pokemon.forEach(element => {
         
         if (element.usage_rate>0.0001) {
-            console.log(element);
-            
 
             i++;
             if (i > ammount) {
