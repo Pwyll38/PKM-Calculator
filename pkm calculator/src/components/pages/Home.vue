@@ -1,9 +1,7 @@
 <script>
 
-import dataScaper from '../../Controller/dataScraper';
 import localStorageController from '../../Controller/localStorageController.js';
 import pokedexController from '../../Controller/pokedexController.js';
-import router from '../../router/index.js';
 
 import { ref } from "vue";
 

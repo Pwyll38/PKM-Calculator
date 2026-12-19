@@ -1,3 +1,5 @@
+import pokedexController from "./pokedexController";
+
 //WRITE INTO FILE TO STOP CONSUMING API?
 
 
@@ -25,7 +27,7 @@ async function getPokemon(name) {
     }
 }
 
-function formatPokemonAPIOutput(rawOutput) {
+async function formatPokemonAPIOutput(rawOutput) {
 
     var typeList = []
     var abilityList = []
@@ -61,7 +63,12 @@ function formatPokemonAPIOutput(rawOutput) {
             sa: 0,
             sd: 0,
             sp: 0
-        }
+        },
+        megas: await Promise.all(
+            (pokedexController.getAllMega()[rawOutput.name] ?? []).map(
+                mega => getMega(mega)
+            )
+        )
     }
 
 
@@ -89,4 +96,24 @@ async function getBaseSpeed(name) {
     }
 }
 
-export default { getPokemon, getBaseSpeed }
+async function getMega(name) {
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${name}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Mega "${name}" not found`);
+        }
+
+        const data = await response.json();
+
+        return formatPokemonAPIOutput(data);
+
+    } catch (error) {
+        console.error("Error fetching Mega:", error);
+        return null;
+    }
+}
+
+export default { getPokemon, getBaseSpeed, getMega }

@@ -9,7 +9,9 @@ function getTeamHistory() {
 function getTeam(teamID) {
     const teamHistory = getTeamHistory();
 
+
     return teamHistory.find(element => element.id == teamID) || 'no team';
+
 }
 
 function deleteTeam(teamID) {

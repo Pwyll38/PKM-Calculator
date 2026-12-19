@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@smogon/calc": "^0.10.0",
+    "@smogon/calc": "^0.12.0",
     "jquery-csv": "^1.0.40",
     "mood-ui": "^0.14.1",
     "tailwindcss": "^4.3.5",

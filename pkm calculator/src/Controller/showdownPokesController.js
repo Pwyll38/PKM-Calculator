@@ -1,4 +1,6 @@
 import * as calc from '@smogon/calc'
+import pokedexController from './pokedexController';
+
 
 function ExportPokemon(pokeInfo) {
     var pokemon = createPokemon(pokeInfo);
@@ -66,7 +68,7 @@ function serialize(array, separator) {
     return text;
 }
 
-function    getAbility(row) {
+function getAbility(row) {
     var ability = row[1] ? row[1].trim() : '';
     if (calc.ABILITIES[9].indexOf(ability) !== -1) return ability;
 }
@@ -202,6 +204,47 @@ function updateDex(customsets) {
     localStorage.customsets = JSON.stringify(customsets);
 }
 
+function getMegas(pokemonName, tera, moves, item, evs) {
+    const megaPokemon = pokedexController.getAllMega();
+    const pokemon = megaPokemon[pokemonName.toLowerCase()];
+
+    if (!pokemon || !pokemon.megas) {
+        return [];
+    }
+
+    return pokemon.megas
+        .map(megaName => {
+            let megaData = calc.SPECIES[9][megaName];
+            let speciesKey = megaName;
+
+            if (!megaData) {
+                speciesKey = Object.keys(calc.SPECIES[9]).find(
+                    key => key.toLowerCase() === megaName.toLowerCase()
+                );
+
+                if (!speciesKey) {
+                    console.warn(`Mega Pokémon not found: ${megaName}`);
+                    return null;
+                }
+
+                megaData = calc.SPECIES[9][speciesKey];
+
+            }
+
+            return {
+                ...JSON.parse(JSON.stringify(megaData)),
+                name: speciesKey,
+                moves: [...moves],
+                teraType: tera,
+                item: item,
+                evs: evs
+            };
+        })
+        .filter(Boolean);
+}
+
+
+
 function importPokes(pokes, name) {
 
     var newPokes = []
@@ -232,8 +275,11 @@ function importPokes(pokes, name) {
                 currentPoke = getStats(currentPoke, rows, i + 1);
                 currentPoke = getMoves(currentPoke, rows, i);
 
+                currentPoke.megas = getMegas(currentPoke.name, currentPoke.teraType, currentPoke.moves, currentPoke.item, currentPoke.evs);
+
+
                 newPokes.push(currentPoke)
-                
+
                 addedpokes++;
 
             }
@@ -242,7 +288,7 @@ function importPokes(pokes, name) {
     if (addedpokes > 0) {
         console.log(
             "Successfully imported " + addedpokes + (addedpokes === 1 ? " set" : " sets"));
-            return newPokes
+        return newPokes
     } else {
         console.log("No sets imported, please check your syntax and try again");
     }
@@ -298,6 +344,6 @@ function checkExeptions(poke) {
 
 }
 
-export default{
+export default {
     importPokes,
 }

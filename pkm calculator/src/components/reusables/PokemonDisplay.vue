@@ -18,12 +18,21 @@ export default {
                     spa: 48,
                     spd: 48,
                     spe: 48
-                }
+                },
+                megas: []
             })
         }
     },
 
-  
+    computed: {
+        displayedPokemon() {
+            if (this.pokemon.isMega && this.pokemon.megas.length > 0) {
+                return this.pokemon.megas[0] //CHANGE TO CHOOSE MEGA
+            }
+
+            return this.pokemon
+        }
+    },
 
 
     methods: {
@@ -53,38 +62,49 @@ export default {
 
         goToPage(path) {
             this.$router.push(path)
-        }
+        },
+
+        changeMegaForm() {
+            this.pokemon.isMega = !this.pokemon.isMega
+        },
+
     }
 
 }
 </script>
 
 <template>
+    <div v-if="pokemon.megas.length > 0">
+        <input type="checkbox" :checked="pokemon.isMega" @change="changeMegaForm">
+        Mega
+    </div>
 
+    <div id="container" @click="goToPage('/pokemon?pokeName=' + displayedPokemon.name)">
 
-    <div id="container" @click="goToPage('/pokemon?pokeName=' + pokemon.name)">
+        <img :src="getPkmImage(displayedPokemon.name)" alt="">
 
-        <img :src="getPkmImage(pokemon.name)" alt="">
+        <img v-if="displayedPokemon.item" :src="getItemImage(displayedPokemon.item)" alt="">
 
-        <img v-if="pokemon.item" :src="getItemImage(pokemon.item)" alt="">
+        <h2>{{ displayedPokemon.name }}</h2>
 
-        <h2>{{ pokemon.name }}</h2>
-
-        <div v-for="(type, index) in pokemon.types" :key="index">
+        <div v-for="(type, index) in displayedPokemon.types" :key="index">
             <img :src="getTypeImage(type)" alt="">
         </div>
 
-        <p>
-            Ability:
-        <div v-for="(ability, index) in pokemon.abilities" :key="index"> {{ ability }}</div>
-        </p>
+        <p>Ability:</p>
 
-        <p v-if="pokemon.nature"> {{ pokemon.nature }}</p>
+        <div v-for="(ability, index) in displayedPokemon.abilities" :key="index">
+            {{ ability }}
+        </div>
+
+        <p v-if="displayedPokemon.nature">
+            {{ displayedPokemon.nature }}
+        </p>
 
         <h3>Base Stats</h3>
 
         <div class="stats">
-            <div v-for="(value, stat) in pokemon.bs" :key="stat" class="stat-row">
+            <div v-for="(value, stat) in displayedPokemon.bs" :key="stat" class="stat-row">
                 <span class="stat-name">{{ stat.toUpperCase() }}</span>
 
                 <div class="stat-bar">
@@ -94,16 +114,13 @@ export default {
                     }"></div>
                 </div>
 
-
                 <span class="stat-value">{{ value }}</span>
             </div>
         </div>
 
-        <div v-for="(move, index) in pokemon.moves">
+        <div v-for="(move, index) in displayedPokemon.moves" :key="index">
             {{ move }}
         </div>
-
-
 
     </div>
 </template>

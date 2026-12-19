@@ -1,7 +1,8 @@
 import { calculate, Generations, Pokemon, Move, Field, toID } from '@smogon/calc';
 
 function calc(poke, enemy, move, conditions) {
-
+    
+    
     try {
         var pokeEvs = {
             hp: poke.evs.hp ? poke.evs.hp : 0,
@@ -20,8 +21,8 @@ function calc(poke, enemy, move, conditions) {
             spd: enemy.evs.sd ? enemy.evs.spd : 0,
             spe: enemy.evs.sp ? enemy.evs.sp : 0,
         }
-
-
+        
+        
         const gen = Generations.get(9);
         const result = calculate(
             gen,
@@ -50,7 +51,7 @@ function calc(poke, enemy, move, conditions) {
         return resultString
 
     } catch (error) {
-        //console.log('Error calculating speed: ' + error);
+        console.log('Error calculating dmg: ' + error);
 
         return 'No damage'
     }
@@ -119,12 +120,12 @@ function calcBaseSpeed(poke, enemy) {
         var result;
 
         if (defenderSpeed > attackerSpeed) {
-            result = defenderSpeed + ' - '+ enemy.name +' has higher base speed'
+            result = defenderSpeed + ' - ' + enemy.name + ' has higher base speed'
         }
         else if (defenderSpeed < attackerSpeed) {
-            result = defenderSpeed + ' - '+ poke.name +' has higher base speed';
+            result = defenderSpeed + ' - ' + poke.name + ' has higher base speed';
         } else if (defenderSpeed == attackerSpeed) {
-            result ='Speed tie'
+            result = 'Speed tie'
         }
 
         return result
