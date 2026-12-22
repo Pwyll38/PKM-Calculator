@@ -9,7 +9,6 @@ function getTeamHistory() {
 function getTeam(teamID) {
     const teamHistory = getTeamHistory();
 
-
     return teamHistory.find(element => element.id == teamID) || 'no team';
 
 }
@@ -27,12 +26,27 @@ function deleteTeam(teamID) {
 
 }
 
+function updateTeam(teamID, team){
+    var registeredTeams = getTeamHistory()
+
+    const updatedTeams = registeredTeams.filter(function (item) {
+        return item.id != teamID
+    }).concat(JSON.parse(JSON.stringify(team)))
+
+    localStorage.setItem('teamHistory', JSON.stringify(updatedTeams));
+
+    updateSidebar()
+
+}
+
 function createTeam(importString) {
     var team = showdownPokesController.importPokes(importString, 'Pwylls')
 
     var teamStructured = {
         'id': Date.now(),
-        'pokeList': team
+        'pokeList': team,
+        'matches': [],
+        'description': 'Recently created team'
     }
 
     var teamHistory = getTeamHistory()
@@ -81,4 +95,4 @@ async function buildLocalStorage() {
 
 }
 
-export default { getTeamHistory, getTeam, deleteTeam, createTeam, buildLocalStorage, getUsageData, getTopPokemon }
+export default { getTeamHistory, getTeam, deleteTeam, createTeam, buildLocalStorage, getUsageData, getTopPokemon, updateTeam }

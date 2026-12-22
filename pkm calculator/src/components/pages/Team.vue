@@ -33,13 +33,31 @@ export default {
         getEnemies();
 
         const EVDisplay = ref(false);
+        const newMatch = ref({})
 
-        return { team, enemies, EVDisplay };
+        return { team, enemies, EVDisplay, newMatch };
     },
     methods: {
         deleteTeam() {
             localStorageController.deleteTeam(this.teamID);
             router.push('/');
+        },
+        updateTeamDescription() {
+            localStorageController.updateTeam(this.teamID, this.team);
+        },
+        updateTeamMatches() {
+            this.team.matches.push(this.newMatch)
+            localStorageController.updateTeam(this.teamID, this.team);
+            this.newMatch = {}
+        },
+        getBrings(brings){
+            var bringsPkm = []
+            if (brings) {
+                brings.split('').forEach(bring => {
+                    bringsPkm.push(this.team.pokeList[bring].name)
+                });
+            }
+            return bringsPkm
         },
 
         getDisplayedPokemon(poke) {
@@ -58,6 +76,64 @@ export default {
     Team ID: {{ teamID }}
 
     <button @click="deleteTeam()">DELETE TEAM</button>
+    <button @click="updateTeam()">UPDATE TEAM (WIP) </button>
+
+    {{ team.description }}
+
+    <textarea v-model="team.description">add description</textarea>
+    <div>Description</div>
+    <button @click="updateTeamDescription(teamID, team.description)">Update description</button>
+
+    <div>
+        New Match
+        <button @click="newMatch.result = 'win'; updateTeamMatches()">+ Win</button>
+        <button @click="newMatch.result = 'loss'; updateTeamMatches()">+ Loss</button>
+
+
+        <div>Observation</div>
+        <textarea v-model="newMatch.observation">add observation</textarea>
+
+        <div>Brings</div>
+        <textarea v-model="newMatch.brings">add brings</textarea>
+
+        <div>Opponent</div>
+        <textarea v-model="newMatch.opponent">add opponent</textarea>
+    </div>
+
+
+    <div>
+        {{ team.matches }}
+        
+        Matches
+        {{team.matches.length}}
+
+        Winrate
+        {{Math.floor((team.matches.filter(c => c.result === 'win').length/team.matches.length) * 100)  }}%
+
+        Wins
+        {{team.matches.filter(c => c.result === 'win').length}}
+
+        Losses
+        {{team.matches.filter(c => c.result === 'loss').length}}
+
+        Bring Winrate per pkm
+        Winrate VS
+
+    </div>
+
+    Matches
+    <div v-for="(match, index) in team.matches">
+        Match {{ index }} - 
+
+        Observation:
+        {{ match.observation }} -
+        Brings: 
+        {{ getBrings(match.brings) }} - 
+        Opponent: 
+        {{ match.opponent }} - 
+        Result: 
+        {{ match.result }}
+    </div>  
 
     <li>
         <ul v-for="(poke, index) in team.pokeList" :key="index">

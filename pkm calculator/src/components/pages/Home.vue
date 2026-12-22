@@ -35,9 +35,7 @@ export default {
         },
 
         async importString(importTeamString) {
-
             localStorageController.createTeam(importTeamString)
-
         },
     }
 
