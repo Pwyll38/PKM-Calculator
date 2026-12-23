@@ -31,6 +31,9 @@ export default {
         <div class=navbarButton @click="goToPage('/speedtiers')">
             Speedtiers
         </div>
+        <div class=navbarButton @click="goToPage('/quiz')">
+            Quiz
+        </div>
         <div>
             <textarea name="Pokemon Search" v-model="searchText"></textarea>
             <div class=navbarButton @click="goToPage('/pokemon?pokeName='+searchText)">Search</div>

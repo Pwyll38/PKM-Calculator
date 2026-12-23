@@ -96,6 +96,25 @@ async function getBaseSpeed(name) {
     }
 }
 
+async function getBaseStats(name) {
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Pokémon "${name}" not found`);
+        }
+
+        const pokemon = await response.json();
+
+        return pokemon.stats;
+    } catch (error) {
+        console.error(error.message);
+        return null;
+    }
+}
+
 async function getMega(name) {
     try {
         const response = await fetch(
@@ -116,4 +135,4 @@ async function getMega(name) {
     }
 }
 
-export default { getPokemon, getBaseSpeed, getMega }
+export default { getPokemon, getBaseSpeed, getMega, getBaseStats }

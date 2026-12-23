@@ -4,8 +4,6 @@ import localStorageController from '../../Controller/localStorageController';
 import PokemonDisplay from '../reusables/PokemonDisplay.vue';
 import router from '../../router/index.js';
 import MovesTable from '../reusables/MovesTable.vue';
-import dataScraper from '../../Controller/dataScraper.js';
-import pokeAPIController from '../../Controller/pokeAPIController.js';
 
 export default {
     name: "Team",

@@ -1,6 +1,5 @@
 <script>
 
-import dataScraper from '../../Controller/dataScraper.js';
 import localStorageController from '../../Controller/localStorageController.js';
 import pokeAPIController from '../../Controller/pokeAPIController.js';
 import pokedexController from '../../Controller/pokedexController.js';
@@ -57,7 +56,7 @@ setup() {
         {{ index }} {{ item.name }} SPEED: {{ item.speed }}
 
 
-        <img :src="getPkmImage(item.name)" alt="">
+        <img :src="getPkmImage(item.name)">
         
     </div>
 
